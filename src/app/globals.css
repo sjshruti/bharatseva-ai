@@ -1,0 +1,254 @@
+/* =====================================================
+   BharatSeva AI — Global Styles
+   Design: Deep navy + saffron + India green
+   ===================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  --font-display: "Yatra One", serif;
+  --font-body: "Nunito", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Brand colors */
+  --color-saffron:   #FF9933;
+  --color-green:     #138808;
+  --color-white:     #f5f5f0;
+  --color-navy:      #0a1628;
+  --color-navy-dark: #0d1f3c;
+  --color-navy-mid:  #142850;
+  --color-navy-accent: #1e3a6e;
+
+  /* Glow effects */
+  --glow-saffron: 0 0 40px rgba(255, 153, 51, 0.15);
+  --glow-green:   0 0 40px rgba(19, 136, 8, 0.15);
+}
+
+/* ---------- Base Resets ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ---------- Typography ---------- */
+.font-display { font-family: var(--font-display); }
+.font-body    { font-family: var(--font-body); }
+.font-mono    { font-family: var(--font-mono); }
+.font-hindi   { font-family: var(--font-hindi); }
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-navy-dark); }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 153, 51, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 153, 51, 0.5); }
+
+/* ---------- Selection ---------- */
+::selection {
+  background: rgba(255, 153, 51, 0.3);
+  color: var(--color-white);
+}
+
+/* ---------- Utility Classes ---------- */
+@layer components {
+  /* Glassmorphism cards */
+  .glass {
+    background: rgba(20, 40, 80, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-saffron {
+    background: rgba(255, 153, 51, 0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 153, 51, 0.2);
+  }
+
+  /* Gradient text */
+  .text-gradient-saffron {
+    background: linear-gradient(135deg, #FF9933, #ffbf4d, #FF9933);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-india {
+    background: linear-gradient(135deg, #FF9933 0%, #ffffff 50%, #138808 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-saffron-400 hover:bg-saffron-300 text-bharat-navy font-bold py-3 px-6 rounded-xl
+           transition-all duration-200 active:scale-95 shadow-lg;
+    box-shadow: 0 4px 20px rgba(255, 153, 51, 0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 30px rgba(255, 153, 51, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply bg-transparent border border-saffron-400/40 hover:border-saffron-400 text-saffron-400
+           font-semibold py-3 px-6 rounded-xl transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply text-bharat-white/70 hover:text-bharat-white hover:bg-white/5
+           py-2 px-4 rounded-lg transition-all duration-200;
+  }
+
+  /* Input */
+  .input-field {
+    @apply bg-bharat-mid border border-white/10 focus:border-saffron-400/50
+           rounded-xl px-4 py-3 text-bharat-white placeholder-white/30
+           focus:outline-none focus:ring-2 focus:ring-saffron-400/20
+           transition-all duration-200 w-full;
+  }
+
+  /* Card */
+  .card {
+    @apply glass rounded-2xl p-6 hover:border-white/15 transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-lg hover:-translate-y-1;
+    hover-box-shadow: var(--glow-saffron);
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1
+           rounded-full border;
+  }
+
+  /* Chakra decoration */
+  .chakra-border {
+    border-image: linear-gradient(90deg, #FF9933, #ffffff, #138808) 1;
+  }
+}
+
+/* ---------- Background patterns ---------- */
+.bg-india-pattern {
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(255, 153, 51, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(19, 136, 8, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(30, 58, 110, 0.3) 0%, transparent 50%);
+}
+
+.hero-glow {
+  background: radial-gradient(ellipse 80% 50% at 50% -20%,
+    rgba(255, 153, 51, 0.15) 0%,
+    rgba(19, 136, 8, 0.05) 50%,
+    transparent 100%);
+}
+
+/* ---------- Shimmer loading animation ---------- */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.03) 0%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---------- Chat message prose styling ---------- */
+.prose-chat {
+  line-height: 1.7;
+}
+.prose-chat h1, .prose-chat h2, .prose-chat h3 {
+  color: var(--color-saffron);
+  font-weight: 700;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+.prose-chat strong { color: #ffd699; font-weight: 700; }
+.prose-chat ul, .prose-chat ol { margin-left: 1.25rem; }
+.prose-chat li { margin-bottom: 0.25rem; }
+.prose-chat code {
+  background: rgba(255,153,51,0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: #ffa533;
+}
+.prose-chat a {
+  color: #ffa533;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-chat blockquote {
+  border-left: 3px solid var(--color-saffron);
+  padding-left: 1rem;
+  color: rgba(245,245,240,0.7);
+}
+
+/* ---------- Eligibility Score Bar ---------- */
+.score-bar {
+  height: 6px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.1);
+}
+.score-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Page transitions ---------- */
+.page-enter {
+  animation: fadeUp 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Three-color India stripe ---------- */
+.india-stripe {
+  height: 3px;
+  background: linear-gradient(90deg, #FF9933 33.33%, #ffffff 33.33% 66.66%, #138808 66.66%);
+}
+
+/* ---------- Typing indicator ---------- */
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-saffron);
+  animation: typing 1.4s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
