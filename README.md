@@ -5,7 +5,7 @@
 > Find every government scheme you're eligible for in under 2 minutes.  
 > Speak in Hindi or English. Powered by Gemini AI + RAG Pipeline.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?style=for-the-badge&logo=vercel)](bharatseva-ai.vercel.app)
+[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-bharatseva--ai.vercel.app-orange?style=for-the-badge&logo=vercel)](https://bharatseva-ai.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![Gemini AI](https://img.shields.io/badge/Gemini-AI-blue?style=for-the-badge&logo=google)](https://aistudio.google.com)
 [![Supabase](https://img.shields.io/badge/Supabase-pgvector-green?style=for-the-badge&logo=supabase)](https://supabase.com)
@@ -104,6 +104,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) 🎉
 
+> 🌐 **Live Demo:** [bharatseva-ai-s.vercel.app](https://bharatseva-ai.vercel.app/)
+
 ---
 
 ## 📁 Project Structure
@@ -144,7 +146,7 @@ Add environment variables in Vercel dashboard under Settings → Environment Var
 
 ## 👤 Author
 
-**Your Name**  
+**Shruti Jayaswal**  
 📧 shrutijayaswal671@gmail.com
 🔗 [LinkedIn](https://www.linkedin.com/in/shruti-jayaswal-a264b3215/)
 🐙 [GitHub](https://github.com/sjshruti)
