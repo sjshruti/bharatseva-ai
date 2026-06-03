@@ -3,12 +3,9 @@
 **India's First AI-Powered Government Scheme Intelligence Platform**
 
 > Find every government scheme you're eligible for in under 2 minutes.  
-> Speak in Hindi or English. Powered by Gemini AI + RAG Pipeline.
+> Speak in Hindi or English.
 
 [![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-bharatseva--ai.vercel.app-orange?style=for-the-badge&logo=vercel)](https://bharatseva-ai.vercel.app/)
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
-[![Gemini AI](https://img.shields.io/badge/Gemini-AI-blue?style=for-the-badge&logo=google)](https://aistudio.google.com)
-[![Supabase](https://img.shields.io/badge/Supabase-pgvector-green?style=for-the-badge&logo=supabase)](https://supabase.com)
 
 ---
 
@@ -35,11 +32,6 @@ India has 1,000+ central and state government schemes — PM Kisan, Ayushman Bha
 
 ---
 
-## 🏗️ Architecture
-
-
----
-
 ## 🛠️ Tech Stack
 
 | Layer | Technology | Purpose |
@@ -52,11 +44,6 @@ India has 1,000+ central and state government schemes — PM Kisan, Ayushman Bha
 | **Database** | Supabase PostgreSQL | Scheme + user data |
 | **Auth** | Supabase Auth | User authentication |
 | **Language** | TypeScript | Type safety |
-| **Deployment** | Vercel | Hosting + CI/CD |
-
----
-
-## 🗂️ Scheme Categories Covered
 
 ---
 
@@ -68,16 +55,8 @@ India has 1,000+ central and state government schemes — PM Kisan, Ayushman Bha
 - [Google AI Studio](https://aistudio.google.com) API key (free)
 
 ### 1. Clone the repository
-```bash
-git clone https://github.com/YOUR_USERNAME/bharatseva-ai.git
-cd bharatseva-ai
-npm install
-```
 
 ### 2. Set up environment variables
-```bash
-cp .env.example .env
-```
 
 Open `.env` and fill in your credentials:
 ```env
@@ -89,59 +68,14 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
 ### 3. Set up the database
-Run `supabase/migrations/001_initial_schema.sql` in your Supabase SQL Editor.
 
 ### 4. Seed schemes and generate embeddings
-```bash
-npm run seed    # Loads 53 government schemes into database
-npm run embed   # Generates AI vector embeddings (~3 minutes)
-```
 
 ### 5. Start the development server
-```bash
-npm run dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) 🎉
 
 > 🌐 **Live Demo:** [bharatseva-ai-s.vercel.app](https://bharatseva-ai.vercel.app/)
 
----
-
-## 📁 Project Structure
-
----
-
-## 🔑 Key Technical Decisions
-
-**Why RAG instead of just prompting Gemini?**
-Direct prompting would hallucinate scheme details. RAG retrieves real data from our database and feeds it to Gemini, ensuring accuracy.
-
-**Why pgvector for search?**
-Semantic search understands that "kisan" means "farmer" — keyword search doesn't. pgvector finds schemes based on meaning, not just exact words.
-
-**Why JavaScript profile extraction instead of Gemini?**
-Each chat message initially used 3 API calls. Extracting profile with regex saves 1 call per message, tripling the number of conversations possible within free tier limits.
-
-**Why heuristic scoring?**
-Running Gemini for all 53 schemes per query would hit rate limits. Heuristic scoring uses keyword matching and profile criteria to generate accurate scores without API calls.
-
----
-
-## 🌐 Deployment
-
-### Deploy to Vercel
-```bash
-npm install -g vercel
-vercel --prod
-```
-
-Add environment variables in Vercel dashboard under Settings → Environment Variables.
-
-### Environment Variables Required
----
-
-## 💡 Sample Queries to Try
 ---
 
 ## 👤 Author
@@ -151,13 +85,6 @@ Add environment variables in Vercel dashboard under Settings → Environment Var
 🔗 [LinkedIn](https://www.linkedin.com/in/shruti-jayaswal-a264b3215/)
 🐙 [GitHub](https://github.com/sjshruti)
 
----
-
-## 📄 License
-
-MIT License — free to use, modify, and distribute.
-
----
 
 <div align="center">
   <strong>Built with ❤️ for 140 crore Indians 🇮🇳</strong><br>
