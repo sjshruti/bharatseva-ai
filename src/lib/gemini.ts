@@ -15,9 +15,37 @@ const SAFETY_SETTINGS = [
   { category: HarmCategory.HARM_CATEGORY_HARASSMENT,        threshold: HarmBlockThreshold.BLOCK_ONLY_HIGH },
 ];
 
+const RETRYABLE_ERROR_PATTERN = /(429|503|500|Service Unavailable|temporarily unavailable|rate limit|Quota exceeded)/i;
+const RETRY_MAX_ATTEMPTS = 3;
+const RETRY_BASE_DELAY_MS = 1200;
+
+function isRetryableError(err: unknown): boolean {
+  if (err instanceof Error) {
+    return RETRYABLE_ERROR_PATTERN.test(err.message);
+  }
+  return RETRYABLE_ERROR_PATTERN.test(String(err));
+}
+
+async function retry<T>(fn: () => Promise<T>, attempts = RETRY_MAX_ATTEMPTS): Promise<T> {
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastError = err;
+      if (attempt === attempts || !isRetryableError(err)) break;
+      const delay = RETRY_BASE_DELAY_MS * attempt;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+
+  throw lastError;
+}
+
 // ---------- Get Embedding for text ----------
 export async function getEmbedding(text: string): Promise<number[]> {
-  const response = await fetch(
+  const response = await retry(() => fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:embedContent?key=${process.env.GOOGLE_AI_API_KEY}`,
     {
       method: "POST",
@@ -27,7 +55,7 @@ export async function getEmbedding(text: string): Promise<number[]> {
         content: { parts: [{ text }] },
       }),
     }
-  );
+  ));
   const data = await response.json();
   if (data.error) throw new Error(data.error.message);
   return data.embedding.values;
@@ -86,7 +114,7 @@ Rules:
 - Be specific about which criteria match/don't match
 - If not eligible, give actionable steps to become eligible`;
 
-  const result = await model.generateContent(prompt);
+  const result = await retry(() => model.generateContent(prompt));
   const text = result.response.text();
   
   try {
@@ -148,7 +176,7 @@ INSTRUCTIONS:
   });
 
   const chat = model.startChat({ history: conversationHistory });
-  const result = await chat.sendMessage(userQuery);
+  const result = await retry(() => chat.sendMessage(userQuery));
   return result.response.text();
 }
 

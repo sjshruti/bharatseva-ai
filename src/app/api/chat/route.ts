@@ -60,11 +60,11 @@ try {
        language
      );
     } catch (err: unknown) {
-      const errMsg = (err as Error).message || "";
-      if (errMsg.includes("429")) {
+      const errMsg = err instanceof Error ? err.message : String(err);
+      if (/429|503|Service Unavailable|temporarily unavailable|rate limit/i.test(errMsg)) {
         responseText = language === "hi"
-          ? "⚠️ AI की दैनिक सीमा समाप्त हो गई है। नीचे आपकी प्रोफाइल के आधार पर मिलान की गई योजनाएं दिखाई गई हैं।"
-          : "⚠️ AI daily quota reached. Here are your matched schemes based on your profile:";
+          ? "⚠️ AI सेवा अस्थायी रूप से अनुपलब्ध है। कृपया कुछ समय बाद पुनः प्रयास करें।"
+          : "⚠️ AI service is temporarily unavailable. Please try again later.";
       } else {
         throw err;
       }
