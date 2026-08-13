@@ -3,7 +3,7 @@
 **India's First AI-Powered Government Scheme Intelligence Platform**
 
 > Find every government scheme you're eligible for in under 2 minutes.  
-> Speak in Hindi or English.
+> Type in Hindi or English.
 
 [![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-bharatseva--ai.vercel.app-orange?style=for-the-badge&logo=vercel)](https://bharatseva-ai.vercel.app/)
 
